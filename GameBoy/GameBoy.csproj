@@ -11,5 +11,10 @@
 		<PackageReference Include="NAudio" Version="2.3.0" />
 		<PackageReference Include="GtkSharp" Version="3.24.24.95" />
 	</ItemGroup>
+	<ItemGroup>
+		<None Update="opcodes.txt">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
 </Project>

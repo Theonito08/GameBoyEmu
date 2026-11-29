@@ -122,6 +122,8 @@ namespace GameBoyEmu.Main
             openDebugger.Activated += OpenDebugger;
             debuggerMenu.Append(openDebugger);
 
+            debuggerMenuItem.Submenu = debuggerMenu;
+
             menuBar.Append(fileMenuItem);
             menuBar.Append(emulatorMenuItem);
             menuBar.Append(debuggerMenuItem);

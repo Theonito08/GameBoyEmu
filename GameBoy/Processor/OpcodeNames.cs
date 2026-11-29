@@ -12,7 +12,7 @@ namespace GameBoyEmu.Processor
         private string[] opNames;
         public OpcodeNames()
         {
-            opNames = File.ReadAllLines("Processor/opcodes.txt");
+            opNames = File.ReadAllLines("opcodes.txt");
         }
         public string GetOpCodeName(byte index)
         {
