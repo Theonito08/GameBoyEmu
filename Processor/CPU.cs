@@ -13,7 +13,6 @@ namespace GameBoyEmu.Processor
         private OpcodeNames opcodeNames = new OpcodeNames();
         public OpcodeQueue opcodeQueue = new OpcodeQueue();
         private Registers _Registers;
-        private int debugCounter = 0;
         private int cyclesUsedThisInstruction = 0;
         private GPU gpu;
         private APU apu;
@@ -122,7 +121,6 @@ namespace GameBoyEmu.Processor
         public int Cycle()
         {
             cyclesUsedThisInstruction = 0;
-            debugCounter++;
             int interruptCycles = HandleInterrupts();
             if (interruptCycles != 0)
             {

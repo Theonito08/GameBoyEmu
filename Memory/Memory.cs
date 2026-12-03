@@ -158,28 +158,10 @@ namespace GameBoyEmu.Memory
             {
                 return (byte)(memory[STAT] | 0x80);
             }
-            if (address >= 0xFE00 && address <= 0xFE9F)
-            {
-                /*Console.WriteLine(
-                    $"OAM READ addr={address:X4} active={OAMDMAActive} delay={OAMDMAStartDelay} index={OAMDMAIndex}"
-                );*/
-            }
             if (address == DMA)
             {
                 return memory[DMA];
             }
-            /*bool lcdEnabled = (memory[LCDC] & 0x80) != 0;
-            byte lcdMode = (byte)(memory[STAT] & 0x03);
-            if (lcdEnabled && address >= 0x8000 && address <= 0x9FFF && lcdMode == 3)
-            {
-                // CPU cannot read VRAM during pixel transfer.
-                return 0xFF;
-            }
-            if (lcdEnabled && address >= 0xFE00 && address <= 0xFE9F && (lcdMode == 2 || lcdMode == 3 || (OAMDMAActive && OAMDMAStartDelay == 0)))
-            {
-                // CPU cannot read OAM during OAM scan, pixel transfer, or active OAM DMA.
-                return 0xFF;
-            }*/
             if (address >= 0xFF10 && address <= 0xFF3F)
             {
                 if (apu != null)
@@ -374,20 +356,6 @@ namespace GameBoyEmu.Memory
                 OAMDMAStartDelay = 8;
                 return;
             }
-            /* bool lcdEnabled = (memory[LCDC] & 0x80) != 0;
-             byte lcdMode = (byte)(memory[STAT] & 0x03);
-             if (lcdEnabled && address >= 0x8000 && address <= 0x9FFF && lcdMode == 3)
-             {
-                 // CPU cannot write VRAM during pixel transfer.
-                 return;
-             }
-
-             if (lcdEnabled && address >= 0xFE00 && address <= 0xFE9F &&
-                 (lcdMode == 2 || lcdMode == 3 || (OAMDMAActive && OAMDMAStartDelay == 0)))
-             {
-                 // CPU cannot write OAM during OAM scan, pixel transfer, or active OAM DMA.
-                 return;
-             }*/
             if (OAMDMAActive && OAMDMAStartDelay == 0 && address >= 0xFE00 && address <= 0xFE9F)
             {
                 return;
@@ -414,8 +382,6 @@ namespace GameBoyEmu.Memory
 
         public void TriggerOAMBugAccess(ushort address, int scanlineCycles)
         {
-            // Temporary: make your existing CPU code compile.
-            // Later, split this into read/write properly.
             TriggerOAMBugRead(address, scanlineCycles);
         }
 
@@ -512,7 +478,7 @@ namespace GameBoyEmu.Memory
             ushort a = ReadOAMWord(row, 0);
             ushort b = ReadOAMWord(row - 1, 0);
             ushort c = ReadOAMWord(row - 1, 2);
-            ushort newWord0 = (ushort)(((a ^ c) & (b ^ c)) ^ c);// FROM PANDOCS
+            ushort newWord0 = (ushort)(((a ^ c) & (b ^ c)) ^ c);
             WriteOAMWord(row, 0, newWord0);
             WriteOAMWord(row, 1, ReadOAMWord(row - 1, 1));
             WriteOAMWord(row, 2, ReadOAMWord(row - 1, 2));
@@ -524,7 +490,7 @@ namespace GameBoyEmu.Memory
             ushort a = ReadOAMWord(row, 0);
             ushort b = ReadOAMWord(row - 1, 0);
             ushort c = ReadOAMWord(row - 1, 2);
-            ushort newWord0 = (ushort)(b | (a & c));// FROM PANDOCS
+            ushort newWord0 = (ushort)(b | (a & c));
             WriteOAMWord(row, 0, newWord0);
             WriteOAMWord(row, 1, ReadOAMWord(row - 1, 1));
             WriteOAMWord(row, 2, ReadOAMWord(row - 1, 2));
@@ -579,10 +545,6 @@ namespace GameBoyEmu.Memory
         public void RequestInterruptCall(int bit)
         {
             memory[IF] = (byte)((memory[IF] | (1 << bit)) & 0x1F);
-            if (bit != 0)
-            {
-                // Console.WriteLine($"Interrupt requested bit {bit}, IF now {memory[IF]:X2}");
-            }
         }
 
         /// <summary>

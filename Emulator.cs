@@ -1,4 +1,17 @@
-﻿using GameBoyEmu.Main;
+﻿using Gtk;
+using GameBoyEmu.Main;
+
+namespace GameBoyEmu
+{
+    internal static class Emulator
+    {
+        static void Main(string[] args)
+        {
+            Application.Init();
+
+            WindowScreen win = new WindowScreen();
+            win.ShowAll();
+using GameBoyEmu.Main;
 using Gtk;
 using System;
 using System.IO;
